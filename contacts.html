@@ -100,7 +100,7 @@
                   required
                   placeholder="Алексей"
                 >
-                <small class="error" id="name-error">Введи имя длиной от 2 до 50 символов.</small>
+                <small class="error" aria-live="polite" id="name-error">Введи имя длиной от 2 до 50 символов.</small>
               </div>
               <div class="order-form__field">
                 <label for="email">
@@ -115,7 +115,7 @@
                   maxlength="120"
                   placeholder="student@example.com"
                 >
-                <small class="error" id="email-error">Введи адрес в формате student@example.com.</small>
+                <small class="error" aria-live="polite" id="email-error">Введи адрес в формате student@example.com.</small>
               </div>
             </div>
             <div class="order-form__field">
@@ -134,7 +134,7 @@
                 placeholder="Например, подойдёт ли Core 8 к плате Base S5?"
               ></textarea>
               <small id="message-hint">От 5 до 500 символов.</small>
-              <small class="error" id="message-error">Напиши вопрос длиной от 5 до 500 символов.</small>
+              <small class="error" aria-live="polite" id="message-error">Напиши вопрос длиной от 5 до 500 символов.</small>
             </div>
             <div class="form-actions">
               <button class="button" type="submit">

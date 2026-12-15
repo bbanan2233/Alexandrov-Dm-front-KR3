@@ -96,7 +96,7 @@
                   <option value="ssd">Flash 1TB — 7 900 ₽</option>
                   <option value="cooler">Air Tower — 4 900 ₽</option>
                 </select>
-                <small class="error" id="product-error">Выбери товар из списка.</small>
+                <small class="error" aria-live="polite" id="product-error">Выбери товар из списка.</small>
               </div>
               <div class="order-form__field">
                 <label for="name">
@@ -113,7 +113,7 @@
                   required
                   placeholder="Алексей"
                 >
-                <small class="error" id="name-error">Введи имя длиной от 2 до 50 символов.</small>
+                <small class="error" aria-live="polite" id="name-error">Введи имя длиной от 2 до 50 символов.</small>
               </div>
               <div class="order-form__field">
                 <label for="phone">
@@ -131,7 +131,7 @@
                   title="+7 и десять цифр без пробелов"
                 >
                 <small id="phone-hint">+7 и 10 цифр без пробелов.</small>
-                <small class="error" id="phone-error">Проверь код страны и количество цифр.</small>
+                <small class="error" aria-live="polite" id="phone-error">Проверь код страны и количество цифр.</small>
               </div>
               <div class="order-form__field">
                 <label for="email">
@@ -146,7 +146,7 @@
                   maxlength="120"
                   placeholder="student@example.com"
                 >
-                <small class="error" id="email-error">Введи адрес в формате student@example.com.</small>
+                <small class="error" aria-live="polite" id="email-error">Введи адрес в формате student@example.com.</small>
               </div>
             </div>
             <fieldset class="contact-method">
