@@ -1,454 +1,349 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Каталог шести учебных моделей комплектующих SHIFT PC с категориями, ценами и характеристиками.">
-    <title>
-      Каталог — SHIFT PC
-    </title>
-    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/main.js" defer>
-    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Шесть моделей SHIFT PC. Выбери категорию, посмотри основные параметры и сравни стоимость комплектующих."
+    />
+    <title>Каталог комплектующих — SHIFT PC</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="js/main.js" defer></script>
   </head>
   <body id="top">
-    <a class="skip-link" href="#main">
-      Перейти к содержимому
-    </a>
-    <div class="notice">
-      <div class="container notice__inner">
-        <span>
-          Учебный магазин · вымышленные товары и цены
-        </span>
-        <span>
-          Собери свой следующий шаг
-        </span>
-      </div>
-    </div>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
     <header class="site-header">
       <div class="container site-header__inner">
         <a class="logo" href="index.html" aria-label="SHIFT PC — главная">
-          <span class="logo__mark" aria-hidden="true">
-            ↗
-          </span>
-          SHIFT
-          <span class="logo__suffix">
-            PC
+          <svg width="37" height="24" viewBox="0 0 38 24" aria-hidden="true">
+            <path fill="currentColor" d="M9 0h7L7 24H0zm11 0h7l-9 24h-7zm11 0h7l-9 24h-7z" />
+          </svg>
+          <span>
+            SHIFT
+            <span class="logo__suffix">PC</span>
           </span>
         </a>
         <nav class="site-nav" aria-label="Основная навигация">
-          <ul class="site-nav__list">
-            <li>
-              <a class="site-nav__link" href="index.html">
-                Главная
-              </a>
-            </li>
-            <li>
-              <a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">
-                Каталог
-              </a>
-            </li>
-            <li>
-              <a class="site-nav__link" href="compare.html">
-                Сравнение
-              </a>
-            </li>
-            <li>
-              <a class="site-nav__link" href="delivery.html">
-                Доставка
-              </a>
-            </li>
-            <li>
-              <a class="site-nav__link" href="contacts.html">
-                Контакты
-              </a>
-            </li>
+          <button
+            type="button"
+            class="menu-toggle"
+            hidden
+            aria-expanded="false"
+            aria-controls="menu"
+            aria-label="Меню"
+          >
+            <svg class="icon icon--menu" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18" /></svg
+            ><svg class="icon icon--close" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m5 5 14 14M5 19 19 5" />
+            </svg>
+          </button>
+          <ul id="menu" class="site-nav__list">
+            <li><a class="site-nav__link" href="index.html">Главная</a></li>
+            <li><a class="site-nav__link" href="catalog.html" aria-current="page">Каталог</a></li>
+            <li><a class="site-nav__link" href="compare.html">Сравнение</a></li>
+            <li><a class="site-nav__link" href="delivery.html">Доставка</a></li>
+            <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
           </ul>
         </nav>
         <a class="button button--small" href="order.html">
-          Оставить заявку
-          <span aria-hidden="true">
-            ↗
+          <svg class="icon icon--form" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 3h12l4 4v14H4zM15 3v5h5M8 12h8m-8 4h5" />
+          </svg>
+          <span>
+            <span class="long-label">Оставить заявку</span>
+            <span class="short-label">Заявка</span>
           </span>
         </a>
       </div>
     </header>
-    <main id="main">
-      <div class="container page">
-        <nav class="breadcrumbs" aria-label="Хлебные крошки">
-          <a href="index.html">
-            Главная
-          </a>
-          <span aria-hidden="true">
-            /
-          </span>
-          <span aria-current="page">
-            Каталог
-          </span>
-        </nav>
-        <div class="page-heading">
-          <p class="eyebrow">
-            Найди свою деталь
-          </p>
-          <h1>
-            Каталог комплектующих
-          </h1>
-          <p>
-            Шесть деталей. Много возможностей для следующей сборки.
-          </p>
-        </div>
-        <div class="catalog-layout">
-          <aside class="catalog-sidebar">
-            <h2>
+    <main id="main" class="container page" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+
+        <span aria-current="page">Каталог</span>
+      </nav>
+      <div class="page-heading"><h1>Каталог комплектующих</h1></div>
+      <div class="catalog-layout">
+        <aside class="catalog-sidebar" aria-label="Фильтр товаров">
+          <details class="filter">
+            <summary>
+              <svg class="icon icon--filter" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3 7h3m5 0h10M3 17h10m5 0h3M6 7a2.5 2.5 0 1 1 5 0 2.5 2.5 0 1 1-5 0m7 10a2.5 2.5 0 1 1 5 0 2.5 2.5 0 1 1-5 0"
+                />
+              </svg>
               Категории
-            </h2>
-            <nav aria-label="Категории каталога">
-              <a href="#cpu">
-                Процессоры
-              </a>
-              <a href="#gpu">
-                Видеокарты
-              </a>
-              <a href="#board">
-                Материнские платы
-              </a>
-              <a href="#ram">
-                Оперативная память
-              </a>
-              <a href="#ssd">
-                Накопители
-              </a>
-              <a href="#cooler">
-                Охлаждение
-              </a>
-            </nav>
-            <fieldset class="filter">
-              <legend>
-                Фильтры
-              </legend>
-              <p id="filter-help" class="muted">
-                Статический макет. Фильтрация появится в следующей работе.
-              </p>
-              <label for="price-filter">
-                Цена до, ₽
-              </label>
-              <input id="price-filter" type="number" value="60000" disabled aria-describedby="filter-help">
-              <label class="checkbox" for="stock-filter">
-                <input id="stock-filter" type="checkbox" checked disabled>
-                Только в наличии
-              </label>
-              <button class="button button--disabled" type="button" disabled>
-                Применить
-              </button>
-            </fieldset>
-          </aside>
-          <section aria-labelledby="catalog-title">
-            <div class="catalog-toolbar">
-              <h2 id="catalog-title">
+              <svg class="icon icon--down" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <fieldset>
+              <legend class="visually-hidden">Показать товары из категории</legend>
+              <label for="filter-all">
+                <input type="radio" id="filter-all" name="category" value="all" checked />
                 Все товары
-                <span class="count">
-                  06
-                </span>
-              </h2>
-              <a href="compare.html" class="text-link">
-                Сравнить наборы ↗
-              </a>
-            </div>
-            <div class="product-grid product-grid--catalog">
-              <div class="category-anchor" id="cpu">
-                <article class="product-card">
-                  <a class="product-card__visual" href="product.html" tabindex="-1" aria-hidden="true">
-                    <span class="product-card__badge">
-                      Хит
-                    </span>
-                    <img src="images/cpu.svg" alt="" width="380" height="320" loading="lazy">
-                  </a>
-                  <div class="product-card__body">
-                    <p class="eyebrow">
-                      Процессоры
-                    </p>
-                    <h3 class="product-card__title">
-                      <a href="product.html">
-                        Core 8
-                      </a>
-                    </h3>
-                    <p class="product-card__spec">
-                      8 ядер / 16 потоков
-                    </p>
-                    <p>
-                      Восемь ядер для игр, учёбы и повседневной работы.
-                    </p>
-                    <div class="product-card__bottom">
-                      <strong>
-                        24 900 ₽
-                      </strong>
-                      <a class="product-card__link" href="product.html" aria-label="Подробнее о Core 8">
-                        Подробнее
-                        <span aria-hidden="true">
-                          ↗
-                        </span>
-                      </a>
-                    </div>
-                  </div>
-                </article>
+              </label>
+              <label for="filter-cpu">
+                <input type="radio" id="filter-cpu" name="category" value="cpu" />
+                Процессоры
+              </label>
+              <label for="filter-gpu">
+                <input type="radio" id="filter-gpu" name="category" value="gpu" />
+                Видеокарты
+              </label>
+              <label for="filter-board">
+                <input type="radio" id="filter-board" name="category" value="board" />
+                Материнские платы
+              </label>
+              <label for="filter-ram">
+                <input type="radio" id="filter-ram" name="category" value="ram" />
+                Оперативная память
+              </label>
+              <label for="filter-ssd">
+                <input type="radio" id="filter-ssd" name="category" value="ssd" />
+                Накопители
+              </label>
+              <label for="filter-cooler">
+                <input type="radio" id="filter-cooler" name="category" value="cooler" />
+                Охлаждение
+              </label>
+            </fieldset>
+          </details>
+        </aside>
+        <section class="catalog-results" aria-labelledby="catalog-title">
+          <div class="catalog-toolbar">
+            <h2 id="catalog-title" aria-live="polite">Все товары</h2>
+            <fieldset class="view-switch">
+              <legend class="visually-hidden">Вид каталога</legend>
+              <label for="grid" title="Плитка">
+                <input class="visually-hidden" type="radio" name="view" id="grid" checked />
+                <svg class="icon icon--grid" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+                </svg>
+                <span class="visually-hidden">Плитка</span>
+              </label>
+              <label for="list" title="Список">
+                <input class="visually-hidden" type="radio" name="view" id="list" />
+                <svg class="icon icon--list" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12" />
+                </svg>
+                <span class="visually-hidden">Список</span>
+              </label>
+            </fieldset>
+          </div>
+          <div class="product-grid product-grid--catalog">
+            <article class="product-card" id="cpu">
+              <div class="product-card__visual">
+                <span class="product-card__badge">Хит продаж</span>
+                <img
+                  src="images/cpu.webp"
+                  srcset="images/cpu-256.webp 256w, images/cpu.webp 512w"
+                  sizes="(max-width: 37.49rem) 55vw, 240px"
+                  alt="Процессор Core 8 с металлической крышкой"
+                  width="512"
+                  height="512"
+                  loading="lazy"
+                />
               </div>
-              <div class="category-anchor" id="gpu">
-                <article class="product-card">
-                  <a class="product-card__visual" href="product-gpu.html" tabindex="-1" aria-hidden="true">
-                    <span class="product-card__badge">
-                      Новинка
-                    </span>
-                    <img src="images/gpu.svg" alt="" width="380" height="320" loading="lazy">
-                  </a>
-                  <div class="product-card__body">
-                    <p class="eyebrow">
-                      Видеокарты
-                    </p>
-                    <h3 class="product-card__title">
-                      <a href="product-gpu.html">
-                        Vector 16
-                      </a>
-                    </h3>
-                    <p class="product-card__spec">
-                      16 ГБ / 3 вентилятора
-                    </p>
-                    <p>
-                      Графическая карта для детализированных виртуальных миров.
-                    </p>
-                    <div class="product-card__bottom">
-                      <strong>
-                        59 900 ₽
-                      </strong>
-                      <a class="product-card__link" href="product-gpu.html" aria-label="Подробнее о Vector 16">
-                        Подробнее
-                        <span aria-hidden="true">
-                          ↗
-                        </span>
-                      </a>
-                    </div>
-                  </div>
-                </article>
+              <div class="product-card__body">
+                <p class="category">Процессоры</p>
+                <h3 class="product-card__title"><a href="product.html">Core 8</a></h3>
+                <p class="product-card__spec">8 ядер · 16 потоков</p>
+                <div class="product-card__bottom">
+                  <strong>24 900 ₽</strong>
+                  <span class="product-card__arrow" aria-hidden="true">
+                    <svg class="icon icon--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </span>
+                </div>
               </div>
-              <div class="category-anchor" id="board">
-                <article class="product-card">
-                  <a class="product-card__visual" href="product-board.html" tabindex="-1" aria-hidden="true">
-                    <span class="product-card__badge">
-                      Основа сборки
-                    </span>
-                    <img src="images/board.svg" alt="" width="380" height="320" loading="lazy">
-                  </a>
-                  <div class="product-card__body">
-                    <p class="eyebrow">
-                      Материнские платы
-                    </p>
-                    <h3 class="product-card__title">
-                      <a href="product-board.html">
-                        Base S5
-                      </a>
-                    </h3>
-                    <p class="product-card__spec">
-                      S5 / DDR5 / ATX
-                    </p>
-                    <p>
-                      Платформа с запасом для будущего обновления компьютера.
-                    </p>
-                    <div class="product-card__bottom">
-                      <strong>
-                        14 900 ₽
-                      </strong>
-                      <a class="product-card__link" href="product-board.html" aria-label="Подробнее о Base S5">
-                        Подробнее
-                        <span aria-hidden="true">
-                          ↗
-                        </span>
-                      </a>
-                    </div>
-                  </div>
-                </article>
+            </article>
+            <article class="product-card" id="gpu">
+              <div class="product-card__visual">
+                <span class="product-card__badge">Новинка</span>
+                <img
+                  src="images/gpu.webp"
+                  srcset="images/gpu-256.webp 256w, images/gpu.webp 512w"
+                  sizes="(max-width: 37.49rem) 55vw, 240px"
+                  alt="Чёрная видеокарта Vector 16 с тремя вентиляторами"
+                  width="512"
+                  height="512"
+                  loading="lazy"
+                />
               </div>
-              <div class="category-anchor" id="ram">
-                <article class="product-card">
-                  <a class="product-card__visual" href="product-ram.html" tabindex="-1" aria-hidden="true">
-                    <span class="product-card__badge">
-                      Комплект
-                    </span>
-                    <img src="images/ram.svg" alt="" width="380" height="320" loading="lazy">
-                  </a>
-                  <div class="product-card__body">
-                    <p class="eyebrow">
-                      Оперативная память
-                    </p>
-                    <h3 class="product-card__title">
-                      <a href="product-ram.html">
-                        Pulse 32
-                      </a>
-                    </h3>
-                    <p class="product-card__spec">
-                      32 ГБ / DDR5 / 2 × 16
-                    </p>
-                    <p>
-                      Два модуля памяти для комфортной многозадачности.
-                    </p>
-                    <div class="product-card__bottom">
-                      <strong>
-                        9 900 ₽
-                      </strong>
-                      <a class="product-card__link" href="product-ram.html" aria-label="Подробнее о Pulse 32">
-                        Подробнее
-                        <span aria-hidden="true">
-                          ↗
-                        </span>
-                      </a>
-                    </div>
-                  </div>
-                </article>
+              <div class="product-card__body">
+                <p class="category">Видеокарты</p>
+                <h3 class="product-card__title"><a href="product-gpu.html">Vector 16</a></h3>
+                <p class="product-card__spec">16 ГБ · 3 вентилятора</p>
+                <div class="product-card__bottom">
+                  <strong>59 900 ₽</strong>
+                  <span class="product-card__arrow" aria-hidden="true">
+                    <svg class="icon icon--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </span>
+                </div>
               </div>
-              <div class="category-anchor" id="ssd">
-                <article class="product-card">
-                  <a class="product-card__visual" href="product-ssd.html" tabindex="-1" aria-hidden="true">
-                    <span class="product-card__badge">
-                      Быстрый старт
-                    </span>
-                    <img src="images/ssd.svg" alt="" width="380" height="320" loading="lazy">
-                  </a>
-                  <div class="product-card__body">
-                    <p class="eyebrow">
-                      Накопители
-                    </p>
-                    <h3 class="product-card__title">
-                      <a href="product-ssd.html">
-                        Flash 1TB
-                      </a>
-                    </h3>
-                    <p class="product-card__spec">
-                      1 ТБ / NVMe / M.2
-                    </p>
-                    <p>
-                      Место для системы, проектов и любимых игр.
-                    </p>
-                    <div class="product-card__bottom">
-                      <strong>
-                        7 900 ₽
-                      </strong>
-                      <a class="product-card__link" href="product-ssd.html" aria-label="Подробнее о Flash 1TB">
-                        Подробнее
-                        <span aria-hidden="true">
-                          ↗
-                        </span>
-                      </a>
-                    </div>
-                  </div>
-                </article>
+            </article>
+            <article class="product-card" id="board">
+              <div class="product-card__visual">
+                <span class="product-card__badge">Платформа S5</span>
+                <img
+                  src="images/board.webp"
+                  srcset="images/board-256.webp 256w, images/board.webp 512w"
+                  sizes="(max-width: 37.49rem) 55vw, 240px"
+                  alt="Плата Base S5 с сокетом и четырьмя слотами памяти"
+                  width="512"
+                  height="512"
+                  loading="lazy"
+                />
               </div>
-              <div class="category-anchor" id="cooler">
-                <article class="product-card">
-                  <a class="product-card__visual" href="product-cooler.html" tabindex="-1" aria-hidden="true">
-                    <span class="product-card__badge">
-                      Тихая работа
-                    </span>
-                    <img src="images/cooler.svg" alt="" width="380" height="320" loading="lazy">
-                  </a>
-                  <div class="product-card__body">
-                    <p class="eyebrow">
-                      Охлаждение
-                    </p>
-                    <h3 class="product-card__title">
-                      <a href="product-cooler.html">
-                        Air Tower
-                      </a>
-                    </h3>
-                    <p class="product-card__spec">
-                      120 мм / 4 теплотрубки
-                    </p>
-                    <p>
-                      Башенное охлаждение для стабильной работы системы.
-                    </p>
-                    <div class="product-card__bottom">
-                      <strong>
-                        4 900 ₽
-                      </strong>
-                      <a class="product-card__link" href="product-cooler.html" aria-label="Подробнее о Air Tower">
-                        Подробнее
-                        <span aria-hidden="true">
-                          ↗
-                        </span>
-                      </a>
-                    </div>
-                  </div>
-                </article>
+              <div class="product-card__body">
+                <p class="category">Материнские платы</p>
+                <h3 class="product-card__title"><a href="product-board.html">Base S5</a></h3>
+                <p class="product-card__spec">S5 · DDR5 · ATX</p>
+                <div class="product-card__bottom">
+                  <strong>14 900 ₽</strong>
+                  <span class="product-card__arrow" aria-hidden="true">
+                    <svg class="icon icon--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </span>
+                </div>
               </div>
-            </div>
-          </section>
+            </article>
+            <article class="product-card" id="ram">
+              <div class="product-card__visual">
+                <span class="product-card__badge">Комплект</span>
+                <img
+                  src="images/ram.webp"
+                  srcset="images/ram-256.webp 256w, images/ram.webp 512w"
+                  sizes="(max-width: 37.49rem) 55vw, 240px"
+                  alt="Два модуля оперативной памяти Pulse 32"
+                  width="512"
+                  height="512"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-card__body">
+                <p class="category">Оперативная память</p>
+                <h3 class="product-card__title"><a href="product-ram.html">Pulse 32</a></h3>
+                <p class="product-card__spec">32 ГБ · DDR5 · 2 × 16</p>
+                <div class="product-card__bottom">
+                  <strong>9 900 ₽</strong>
+                  <span class="product-card__arrow" aria-hidden="true">
+                    <svg class="icon icon--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" id="ssd">
+              <div class="product-card__visual">
+                <span class="product-card__badge">NVMe</span>
+                <img
+                  src="images/ssd.webp"
+                  srcset="images/ssd-256.webp 256w, images/ssd.webp 512w"
+                  sizes="(max-width: 37.49rem) 55vw, 240px"
+                  alt="Накопитель Flash 1TB формата M.2"
+                  width="512"
+                  height="512"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-card__body">
+                <p class="category">Накопители</p>
+                <h3 class="product-card__title"><a href="product-ssd.html">Flash 1TB</a></h3>
+                <p class="product-card__spec">1 ТБ · NVMe · M.2</p>
+                <div class="product-card__bottom">
+                  <strong>7 900 ₽</strong>
+                  <span class="product-card__arrow" aria-hidden="true">
+                    <svg class="icon icon--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" id="cooler">
+              <div class="product-card__visual">
+                <span class="product-card__badge">Для S5</span>
+                <img
+                  src="images/cooler.webp"
+                  srcset="images/cooler-256.webp 256w, images/cooler.webp 512w"
+                  sizes="(max-width: 37.49rem) 55vw, 240px"
+                  alt="Башенный кулер Air Tower с вентилятором"
+                  width="512"
+                  height="512"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-card__body">
+                <p class="category">Охлаждение</p>
+                <h3 class="product-card__title"><a href="product-cooler.html">Air Tower</a></h3>
+                <p class="product-card__spec">120 мм · 4 теплотрубки</p>
+                <div class="product-card__bottom">
+                  <strong>4 900 ₽</strong>
+                  <span class="product-card__arrow" aria-hidden="true">
+                    <svg class="icon icon--up-right" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 19 19 5M6 5h13v13" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+      <div class="compare-banner">
+        <div>
+          <h2>Сколько стоит сборка?</h2>
+          <p>Сравни два набора с одинаковым процессором и разной графикой.</p>
         </div>
+        <a class="button" href="compare.html">
+          Сравнить наборы
+          <svg class="icon icon--arrow" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+        </a>
       </div>
     </main>
     <footer class="site-footer">
       <div class="container">
         <div class="site-footer__top">
-          <div>
-            <a class="logo logo--light" href="index.html">
+          <a class="logo" href="index.html" aria-label="SHIFT PC — главная">
+            <svg width="37" height="24" viewBox="0 0 38 24" aria-hidden="true">
+              <path fill="currentColor" d="M9 0h7L7 24H0zm11 0h7l-9 24h-7zm11 0h7l-9 24h-7z" />
+            </svg>
+            <span>
               SHIFT
-              <span class="logo__suffix">
-                PC
-              </span>
-            </a>
-            <p>
-              Хорошая сборка начинается с деталей.
-            </p>
-          </div>
+              <span class="logo__suffix">PC</span>
+            </span>
+          </a>
           <nav aria-label="Навигация в подвале">
-            <a href="catalog.html">
-              Каталог
-            </a>
-            <a href="order.html">
-              Заявка
-            </a>
-            <a href="index.html#faq">
-              Вопросы и ответы
-            </a>
-            <a href="contacts.html">
-              Контакты
-            </a>
+            <a href="catalog.html">Каталог</a>
+            <a href="compare.html">Сравнение</a>
+            <a href="order.html">Заявка</a>
+            <a href="index.html#faq">Вопросы и ответы</a>
+            <a href="contacts.html">Контакты</a>
           </nav>
+          <a class="back-top" href="#top" aria-label="Наверх">
+            <svg class="icon icon--up" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20V4m-7 7 7-7 7 7" />
+            </svg>
+          </a>
         </div>
         <div class="site-footer__bottom">
-          <span>
-            © 2026 SHIFT PC · Учебный проект
-          </span>
-          <span>
-            Александров Дмитрий · ЭФБО-16-25
-          </span>
+          <span>© 2026 SHIFT PC · Учебный магазин. Все модели и цены вымышлены.</span>
+          <span>Александров Дмитрий · ЭФБО-16-25</span>
         </div>
       </div>
     </footer>
-    <a class="back-top" href="#top" aria-label="Наверх">
-      ↑
-    </a>
-    <dialog class="info-dialog" id="info-dialog" aria-labelledby="dialog-title">
-      <div class="info-dialog__head">
-        <p class="eyebrow">
-          Перед оформлением
-        </p>
-        <button class="icon-button" type="button" data-close-dialog aria-label="Закрыть окно">
-          ×
-        </button>
-      </div>
-      <h2 id="dialog-title">
-        Как работает заявка
-      </h2>
-      <p>
-        Выберите товар и заполните форму. В этом учебном проекте браузер проверяет поля и открывает страницу демонстрационного результата.
-      </p>
-      <p>
-        <strong>
-          Заказ не создаётся, данные не отправляются менеджеру.
-        </strong>
-        Используйте только вымышленные данные.
-      </p>
-      <a class="button" href="order.html">
-        Перейти к форме
-      </a>
-    </dialog>
   </body>
 </html>
