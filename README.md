@@ -1,1 +1,5 @@
-# Alexandrov-Dm-front-KR3
+# SHIFT PC · Контрольная работа №3
+
+Адаптивная вёрстка и доступность многостраничного HTML/CSS-сайта.
+
+Исходный сайт перенесён из [КР1 — shop-web](https://github.com/bbanan2233/shop-web/tree/be12641c4874cf1d5392364b217946562034a763). Откройте `index.html` в браузере или запустите в корне проекта `python3 -m http.server 3000`.
