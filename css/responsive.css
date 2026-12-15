@@ -1,0 +1,153 @@
+/* Mobile First. При 30rem обе сборки уже помещаются без прокрутки. */
+@media (min-width: 30rem) {
+  .scroll-hint { display: none; }
+  .hero .icon--compare { display: inline-block; }
+  .hero .button-row { gap: 1.25rem; }
+  .hero .button { padding-inline: 1.375rem; gap: 1rem; }
+  .hero .text-link { font-size: .9375rem; }
+  .gallery-content { width: min(100%, 22rem); }
+}
+
+@media (min-width: 37.5rem) {
+  :root { --gutter: 1.5rem; --gap: 1.25rem; }
+  .logo { font-size: 1.5rem; }
+  .logo svg { width: 2.25rem; }
+  .long-label { display: inline; }
+  .short-label { display: none; }
+  .page { padding-top: 2rem; }
+  .page-heading { margin-block: 2rem 2.5rem; }
+  .section-heading { margin-bottom: 1.75rem; }
+  .hero { padding: 2.5rem 2.5rem 1.5rem; }
+  .filter fieldset { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filter label { font-size: .9375rem; }
+  .product-grid, .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .form-actions .button { width: auto; }
+  .catalog-toolbar h2 { font-size: 1.5rem; }
+  .catalog-results:has(#list:checked) .product-card__body { padding: 1.5rem; }
+  .catalog-results:has(#list:checked) .product-card__title { font-size: 1.625rem; }
+  .catalog-results:has(#list:checked) .product-card__bottom strong { font-size: 1.375rem; }
+
+  /* Те же строки и ячейки, теперь в двух столбцах с общей шапкой. */
+  #specifications thead { position: static; width: auto; height: auto; clip-path: none; overflow: visible; }
+  #specifications tbody { display: table-row-group; }
+  #specifications tbody tr { display: table-row; background: transparent; }
+  #specifications tbody :is(th,td) { display: table-cell; padding: 1rem; border-bottom: 1px solid var(--line); }
+  #specifications tbody th { font-size: 1rem; }
+  #specifications tbody td { font-weight: 500; }
+}
+
+/* Начиная с 41rem в списке помещается отдельная колонка для цены. */
+@media (min-width: 41rem) {
+  .catalog-results:has(#list:checked) .product-card__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    column-gap: .75rem;
+  }
+  .catalog-results:has(#list:checked) .product-card__bottom {
+    grid-area: 1 / 2 / 4 / 3;
+    margin: 0;
+    padding: 0;
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  :root { --gutter: 4vw; }
+  .site-header__inner { padding-block: 1rem; }
+  .hero {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    gap: 1rem;
+    padding: 2.5rem 1.5rem 2.5rem 2.25rem;
+    background: linear-gradient(110deg, #f3f2ff 2%, #e8e5ff 45%, #c7bfff 110%);
+  }
+  .hero::before { mask-image: linear-gradient(100deg, transparent 33%, black 95%); }
+  .hero::after { mask-image: linear-gradient(100deg, transparent 30%, #0009); }
+  .hero h1 { font-size: clamp(3.125rem, 6vw, 5.25rem); }
+  .hero__visual { width: 100%; }
+  .hero__product { margin-top: .5rem; }
+  .hero .button-row { gap: .75rem; }
+  .hero .button { padding-inline: 1rem; gap: .5rem; }
+  .hero .icon--compare { display: none; }
+  .hero .text-link { font-size: .875rem; }
+  .product-grid:not(.product-grid--catalog), .benefit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .product-detail { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; margin-top: 2.25rem; }
+  .gallery-content { width: min(100%, 25rem); }
+  .product-detail__visual { padding: 2rem; }
+  .compare-table { font-size: 1rem; }
+  .compare-table th:first-child { position: static; width: 38%; box-shadow: none; }
+  .compare-table small { font-size: .875rem; }
+  .compare-table :is(th,td) { padding: 1.25rem; }
+  .compare-table tfoot td { font-size: 1.375rem; }
+  .faq-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+}
+
+@media (min-width: 56rem) {
+  .site-header__inner { justify-content: space-between; gap: 1rem; padding-block: 1.125rem; }
+  .site-header__inner > .logo { margin-right: 0; }
+  .menu-toggle { display: none; }
+  .site-nav:has(.menu-toggle[hidden]) { order: initial; width: auto; }
+  .menu-toggle:not([hidden]) + .site-nav__list {
+    position: static;
+    display: flex;
+    gap: clamp(1rem, 2.4vw, 2.25rem);
+    padding: 0;
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+    border: 0;
+  }
+  .hero .button-row { gap: 1.25rem; }
+  .hero .icon--compare { display: inline-block; }
+  .hero .text-link { font-size: .9375rem; }
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .detail-layout { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem; }
+  .site-footer nav { order: initial; width: auto; }
+}
+
+/* На планшете фильтр остаётся над сеткой, чтобы не сжимать товары. */
+@media (min-width: 64rem) {
+  :root { --gap: 1.5rem; }
+  .hero {
+    margin-top: 1.5rem;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    padding: 2rem 2.5rem 2rem clamp(3rem, 4.5vw, 4rem);
+    border-radius: 1.625rem;
+  }
+  .hero__copy { padding-block: 1.5rem; }
+  .hero .button-row { gap: 2rem; margin-top: 2rem; }
+  .hero .button { padding-inline: 1.625rem; gap: 1rem; }
+  .hero__product { margin-top: -1.5rem; position: relative; }
+  .catalog-layout { grid-template-columns: 16rem minmax(0, 1fr); gap: 2rem; }
+  .filter fieldset { grid-template-columns: minmax(0, 1fr); }
+  .product-grid--catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-detail { gap: clamp(3rem, 6vw, 5.5rem); }
+  .product-detail__price { font-size: 2.5rem; margin-top: .5rem; }
+  .order-layout { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 2rem; }
+}
+
+@media (min-width: 75rem) {
+  .product-grid--catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero__product { margin-top: -2.25rem; }
+}
+
+/* Закрепление полезно только при достаточной высоте окна. */
+@media (min-width: 64rem) and (min-height: 40rem) {
+  html { scroll-padding-block-start: 7rem; }
+  .site-header { position: sticky; top: 0; }
+  .catalog-sidebar { position: sticky; top: 7rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .button, .icon-button, .product-card, .product-card__arrow, .hero__product {
+    transition: background-color .18s, border-color .18s, color .18s, box-shadow .18s;
+  }
+  .button .icon--arrow, .text-link .icon--arrow { transition: transform .18s; }
+  :is(.button, .text-link):hover .icon--arrow { transform: translateX(3px); }
+}
+
+@media (forced-colors: active) {
+  .gallery-switch :checked + label, .view-switch label:has(:checked) { border: 2px solid Highlight; }
+  .button { border-color: ButtonText; }
+}

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Выбор модели SHIFT PC и удобного способа связи. Учебная форма с проверкой полей в браузере без создания заказа."
+    >
+    <title>Заявка на комплектующие — SHIFT PC</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/main.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="logo" href="index.html" aria-label="SHIFT PC — главная">
+          <svg width="37" height="24" viewBox="0 0 38 24" aria-hidden="true">
+            <path fill="currentColor" d="M9 0h7L7 24H0zm11 0h7l-9 24h-7zm11 0h7l-9 24h-7z" />
+          </svg>
+          <span>
+            SHIFT
+            <span class="logo__suffix">PC</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Основная навигация">
+          <button
+            type="button"
+            class="menu-toggle"
+            hidden
+            aria-expanded="false"
+            aria-controls="menu"
+            aria-label="Меню"
+          >
+            <svg class="icon icon--menu" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+            <svg class="icon icon--close" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m5 5 14 14M5 19 19 5" />
+            </svg>
+          </button>
+          <ul id="menu" class="site-nav__list">
+            <li><a class="site-nav__link" href="index.html">Главная</a></li>
+            <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+            <li><a class="site-nav__link" href="compare.html">Сравнение</a></li>
+            <li><a class="site-nav__link" href="delivery.html">Доставка</a></li>
+            <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+        <a class="button button--small" href="order.html" aria-current="page">
+          <svg class="icon icon--form" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 3h12l4 4v14H4zM15 3v5h5M8 12h8m-8 4h5" />
+          </svg>
+          <span>
+            <span class="long-label">Оставить заявку</span>
+            <span class="short-label">Заявка</span>
+          </span>
+        </a>
+      </div>
+    </header>
+    <main id="main" class="container page" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <span aria-current="page">Заявка</span>
+      </nav>
+      <div class="page-heading"><h1>Оставить заявку</h1></div>
+      <div class="order-layout">
+        <section class="form-panel" aria-labelledby="form-title">
+          <h2 id="form-title">Товар и контакты</h2>
+          <p class="form-note" id="demo-note">
+            Используй вымышленные данные. Контакты останутся в браузере. Поля со звёздочкой обязательны.
+          </p>
+          <form
+            class="order-form"
+            action="thanks.html"
+            method="get"
+            aria-describedby="demo-note"
+            autocomplete="off"
+          >
+            <!-- Поля с личными данными намеренно без name, чтобы они не попали в URL. -->
+            <div class="form-grid">
+              <div class="order-form__field">
+                <label for="product">
+                  Товар
+                  <span aria-hidden="true">*</span>
+                </label>
+                <select id="product" aria-errormessage="product-error" required>
+                  <option value="">Выбери товар</option>
+                  <option value="cpu">Core 8 — 24 900 ₽</option>
+                  <option value="gpu">Vector 16 — 59 900 ₽</option>
+                  <option value="board">Base S5 — 14 900 ₽</option>
+                  <option value="ram">Pulse 32 — 9 900 ₽</option>
+                  <option value="ssd">Flash 1TB — 7 900 ₽</option>
+                  <option value="cooler">Air Tower — 4 900 ₽</option>
+                </select>
+                <small class="error" aria-live="polite" id="product-error">Выбери товар из списка.</small>
+              </div>
+              <div class="order-form__field">
+                <label for="name">
+                  Имя
+                  <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="name"
+                  aria-errormessage="name-error"
+                  type="text"
+                  minlength="2"
+                  maxlength="50"
+                  pattern=".*\S.*"
+                  required
+                  placeholder="Алексей"
+                >
+                <small class="error" aria-live="polite" id="name-error">Введи имя длиной от 2 до 50 символов.</small>
+              </div>
+              <div class="order-form__field">
+                <label for="phone">
+                  Телефон
+                  <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="phone"
+                  aria-describedby="phone-hint"
+                  aria-errormessage="phone-error"
+                  type="tel"
+                  required
+                  pattern="\+7[0-9]{10}"
+                  placeholder="+79000000000"
+                  title="+7 и десять цифр без пробелов"
+                >
+                <small id="phone-hint">+7 и 10 цифр без пробелов.</small>
+                <small class="error" aria-live="polite" id="phone-error">Проверь код страны и количество цифр.</small>
+              </div>
+              <div class="order-form__field">
+                <label for="email">
+                  Электронная почта
+                  <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="email"
+                  aria-errormessage="email-error"
+                  type="email"
+                  required
+                  maxlength="120"
+                  placeholder="student@example.com"
+                >
+                <small class="error" aria-live="polite" id="email-error">Введи адрес в формате student@example.com.</small>
+              </div>
+            </div>
+            <fieldset class="contact-method">
+              <legend>Удобный способ связи</legend>
+              <label class="checkbox" for="by-email">
+                <input id="by-email" name="contact" type="radio" value="email" checked>
+                По почте
+              </label>
+              <label class="checkbox" for="by-phone">
+                <input id="by-phone" name="contact" type="radio" value="phone">
+                По телефону
+              </label>
+            </fieldset>
+            <div class="order-form__field">
+              <label for="comment">Комментарий</label>
+              <textarea
+                id="comment"
+                rows="3"
+                maxlength="500"
+                placeholder="Например, нужна помощь с выбором охлаждения"
+                aria-describedby="comment-hint"
+              ></textarea>
+              <small id="comment-hint">До 500 символов.</small>
+            </div>
+            <label class="checkbox" for="agreement">
+              <input id="agreement" type="checkbox" required>
+              <span>
+                Понимаю, что заявка учебная и заказ не будет создан
+                <span aria-hidden="true">*</span>
+              </span>
+            </label>
+            <div class="form-actions">
+              <button class="button" type="submit">
+                Проверить форму
+                <svg class="icon icon--arrow" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+              <button class="button button--outline" type="reset">Очистить</button>
+            </div>
+          </form>
+        </section>
+        <aside class="help-card">
+          <svg class="icon icon--form" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 3h12l4 4v14H4zM15 3v5h5M8 12h8m-8 4h5" />
+          </svg>
+          <h2>Как оформить заявку</h2>
+          <ol class="steps">
+            <li>Выбери комплектующее. Если ты пришёл со страницы товара, проверь выбранную модель.</li>
+            <li>Заполни поля и укажи, как с тобой связаться.</li>
+            <li>Нажми «Проверить форму». Если всё заполнено верно, откроется страница результата.</li>
+          </ol>
+          <button type="button" class="text-button" data-open-dialog aria-haspopup="dialog" hidden>
+            <svg class="icon icon--info" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 11v5m0-9v.3M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0" />
+            </svg>
+            Об учебной заявке
+          </button>
+        </aside>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__top">
+          <a class="logo" href="index.html" aria-label="SHIFT PC — главная">
+            <svg width="37" height="24" viewBox="0 0 38 24" aria-hidden="true">
+              <path fill="currentColor" d="M9 0h7L7 24H0zm11 0h7l-9 24h-7zm11 0h7l-9 24h-7z" />
+            </svg>
+            <span>
+              SHIFT
+              <span class="logo__suffix">PC</span>
+            </span>
+          </a>
+          <nav aria-label="Навигация в подвале">
+            <a href="catalog.html">Каталог</a>
+            <a href="compare.html">Сравнение</a>
+            <a href="order.html">Заявка</a>
+            <a href="index.html#faq">Вопросы и ответы</a>
+            <a href="contacts.html">Контакты</a>
+          </nav>
+          <a class="back-top" href="#top" aria-label="Наверх">
+            <svg class="icon icon--up" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20V4m-7 7 7-7 7 7" />
+            </svg>
+          </a>
+        </div>
+        <div class="site-footer__bottom">
+          <span>© 2026 SHIFT PC · Учебный магазин. Все модели и цены вымышлены.</span>
+          <span>Александров Дмитрий · ЭФБО-16-25</span>
+        </div>
+      </div>
+    </footer>
+    <dialog class="info-dialog" id="info-dialog" aria-labelledby="dialog-title">
+      <div class="info-dialog__head">
+        <h2 id="dialog-title">Как работает заявка</h2>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Закрыть окно" autofocus>
+          <svg class="icon icon--close" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m5 5 14 14M5 19 19 5" />
+          </svg>
+        </button>
+      </div>
+      <p>
+        Выбери товар и заполни форму вымышленными данными. Браузер проверит обязательные поля и откроет страницу
+        результата.
+      </p>
+      <p>Это учебный магазин. Заказ не создаётся, контактные данные никому не отправляются.</p>
+      <button class="button" type="button" data-close-dialog>Вернуться к заявке</button>
+    </dialog>
+  </body>
+</html>
