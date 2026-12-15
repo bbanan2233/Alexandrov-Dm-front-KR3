@@ -29,7 +29,7 @@
   --space: clamp(2.75rem, 5vw, 4.75rem);
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-block-start: 1rem; }
+html { scroll-padding-block: 1rem; }
 body {
   margin: 0;
   background: white;
@@ -56,7 +56,7 @@ button { padding: 0; border: 0; background: none; }
 input { accent-color: var(--primary); }
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
-h1, h2, h3 { line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -.038em; text-wrap: balance; }
 h1 { font-size: clamp(1.875rem, 5vw, 3.75rem); }
 h2 { font-size: clamp(1.625rem, 3vw, 2.5rem); }
 h3 { font-size: 1.35rem; }
@@ -113,9 +113,9 @@ small { color: var(--muted); font-size: .875rem; }
   padding: .8rem 1rem;
   background: var(--ink);
   color: white;
-  transform: translateY(-160%);
+  clip-path: inset(50%);
 }
-.skip-link:focus { transform: none; }
+.skip-link:focus { clip-path: none; }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
 main:focus { outline: none; }
 ::selection { color: white; background: var(--primary-dark); }
@@ -276,13 +276,15 @@ main:focus { outline: none; }
   margin-top: 1.1rem;
   font-size: clamp(2.625rem, 12vw, 4.5rem);
   line-height: 1;
-  letter-spacing: -.063em;
+  letter-spacing: -.05em;
   font-weight: 750;
 }
 .hero h1 span { color: var(--primary); }
 .hero__intro { max-width: 25rem; color: #414053; text-wrap: pretty; }
-.hero .button-row { margin-top: 1.5rem; gap: .5rem 1.5rem; }
-.hero .text-link { color: var(--ink); }
+.hero .button-row { margin-top: 1.5rem; gap: .75rem; }
+.hero .button { padding-inline: .875rem; gap: .625rem; }
+.hero .text-link { color: var(--ink); font-size: .875rem; }
+.hero .icon--compare { display: none; }
 .hero__visual {
   display: block;
   width: min(100%, 34rem);
@@ -350,7 +352,7 @@ main:focus { outline: none; }
   font-size: .75rem;
   font-weight: 650;
 }
-.product-card:first-child .product-card__badge { color: #314613; background: #d7f590; }
+.product-card__badge--hit { color: #314613; background: #d7f590; }
 .product-card__body { flex: 1; display: flex; flex-direction: column; padding: 1.25rem; }
 .category, .product-card__spec { color: var(--muted); font-size: .9375rem; }
 .category { font-size: .8125rem; }
@@ -394,9 +396,9 @@ summary::-webkit-details-marker { display: none; }
 .filter summary { padding: .875rem 1rem; }
 .filter .icon--down { margin-left: auto; }
 .filter[open] .icon--down { transform: rotate(180deg); }
-.filter fieldset { display: grid; padding: 0 .5rem .5rem; }
+.filter fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 .5rem .5rem; }
 .filter label, .checkbox { display: flex; gap: .625rem; align-items: center; min-height: 2.75rem; cursor: pointer; }
-.filter label { font-size: .9375rem; padding: .5rem; border-radius: .625rem; }
+.filter label { font-size: .875rem; padding: .5rem; border-radius: .625rem; }
 .filter label:hover { background: var(--tint); }
 .filter label:has(:checked) { color: var(--primary-dark); background: var(--lavender); font-weight: 600; }
 .filter input, .checkbox input { flex-shrink: 0; width: 1.125rem; height: 1.125rem; margin: 0; }
@@ -456,7 +458,7 @@ summary::-webkit-details-marker { display: none; }
 .product-detail__visual { display: flex; flex-direction: column; align-items: center; background: var(--tint); border-radius: var(--radius); padding: 1.25rem; }
 .gallery-switch { order: 1; background: #e4e6f0; margin-top: 1rem; }
 .gallery-switch label { padding: .5rem 1rem; font-size: .875rem; font-weight: 600; }
-.gallery-content { width: min(100%, 22rem); aspect-ratio: 1; display: grid; place-items: center; }
+.gallery-content { width: min(100%, 16rem); aspect-ratio: 1; display: grid; place-items: center; }
 .gallery-content img { width: 100%; }
 .gallery-content img:first-child { filter: brightness(1.05); mix-blend-mode: multiply; }
 .gallery-content img:last-child,
@@ -478,16 +480,26 @@ summary::-webkit-details-marker { display: none; }
 .spec-table tbody tr:hover { background: #f7f6ff; }
 #specifications .spec-table { margin-top: 1.25rem; }
 #specifications thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
-#specifications tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; }
+#specifications tbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .625rem; }
 #specifications tbody tr { display: grid; align-content: space-between; gap: .5rem; padding: .875rem; border-radius: .875rem; background: var(--tint); }
 #specifications tbody :is(th,td) { display: block; padding: 0; border: 0; }
 #specifications tbody th { font-size: .875rem; color: var(--muted); }
 #specifications tbody td { font-weight: 650; }
 .table-scroll { overflow-x: auto; }
-.compare-table { min-width: 38rem; }
+.compare-table { min-width: 28rem; table-layout: fixed; font-size: .875rem; }
+.compare-table :is(th,td) { padding: .875rem .625rem; }
+.compare-table th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--tint);
+  width: 9rem;
+  box-shadow: 1px 0 var(--line);
+}
+.compare-table tbody th:first-child { background: white; }
+.compare-table small { font-size: .8125rem; }
 .compare-table small { display: block; margin-top: .25rem; }
 .compare-table a { color: var(--primary); font-weight: 650; }
-.compare-table tfoot td { color: var(--primary); font-weight: 700; font-size: 1.125rem; }
+.compare-table tfoot td { color: var(--primary); font-weight: 700; font-size: 1rem; }
 .scroll-hint { display: flex; gap: .5rem; align-items: center; font-size: .875rem; color: var(--muted); margin-block: 1rem; }
 .callout { background: var(--lavender); padding: 1.25rem; margin-block: 1.5rem; border-left: .25rem solid var(--primary); border-radius: .25rem .75rem .75rem .25rem; }
 
@@ -507,9 +519,9 @@ summary::-webkit-details-marker { display: none; }
 }
 textarea { resize: vertical; }
 ::placeholder { opacity: 1; color: #656777; }
-.order-form__field :user-invalid { border-color: #b51a36; }
+.order-form__field :is(:user-invalid, [aria-invalid="true"]) { border-color: #b51a36; }
 .error { display: none; color: #aa1932; font-weight: 550; }
-:user-invalid ~ .error { display: block; }
+[aria-invalid="true"] ~ .error { display: block; }
 .checkbox { font-size: .9375rem; }
 .contact-method .checkbox { display: inline-flex; margin: .25rem 1rem 0 0; }
 .form-actions { gap: .75rem; }

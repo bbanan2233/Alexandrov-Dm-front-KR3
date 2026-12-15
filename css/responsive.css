@@ -1,4 +1,13 @@
-/* Mobile First: отступы растут вместе с доступным местом. */
+/* Mobile First. При 30rem обе сборки уже помещаются без прокрутки. */
+@media (min-width: 30rem) {
+  .scroll-hint { display: none; }
+  .hero .icon--compare { display: inline-block; }
+  .hero .button-row { gap: 1.25rem; }
+  .hero .button { padding-inline: 1.375rem; gap: 1rem; }
+  .hero .text-link { font-size: .9375rem; }
+  .gallery-content { width: min(100%, 22rem); }
+}
+
 @media (min-width: 37.5rem) {
   :root { --gutter: 1.5rem; --gap: 1.25rem; }
   .logo { font-size: 1.5rem; }
@@ -9,7 +18,9 @@
   .page-heading { margin-block: 2rem 2.5rem; }
   .section-heading { margin-bottom: 1.75rem; }
   .hero { padding: 2.5rem 2.5rem 1.5rem; }
-  .product-grid, .filter fieldset, .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter fieldset { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .filter label { font-size: .9375rem; }
+  .product-grid, .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .form-actions .button { width: auto; }
   .catalog-toolbar h2 { font-size: 1.5rem; }
   .catalog-results:has(#list:checked) .product-card__body { padding: 1.5rem; }
@@ -23,6 +34,22 @@
   #specifications tbody :is(th,td) { display: table-cell; padding: 1rem; border-bottom: 1px solid var(--line); }
   #specifications tbody th { font-size: 1rem; }
   #specifications tbody td { font-weight: 500; }
+}
+
+/* Начиная с 41rem в списке помещается отдельная колонка для цены. */
+@media (min-width: 41rem) {
+  .catalog-results:has(#list:checked) .product-card__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    column-gap: .75rem;
+  }
+  .catalog-results:has(#list:checked) .product-card__bottom {
+    grid-area: 1 / 2 / 4 / 3;
+    margin: 0;
+    padding: 0;
+    gap: 1.25rem;
+  }
 }
 
 @media (min-width: 48rem) {
@@ -40,14 +67,17 @@
   .hero__visual { width: 100%; }
   .hero__product { margin-top: .5rem; }
   .hero .button-row { gap: .75rem; }
-  .hero .button { padding-inline: 1rem; }
+  .hero .button { padding-inline: 1rem; gap: .5rem; }
+  .hero .icon--compare { display: none; }
   .hero .text-link { font-size: .875rem; }
-  .benefit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .product-grid:not(.product-grid--catalog), .benefit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .product-detail { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; margin-top: 2.25rem; }
   .gallery-content { width: min(100%, 25rem); }
   .product-detail__visual { padding: 2rem; }
-  .scroll-hint { display: none; }
-  .compare-table th, .compare-table td { padding: 1.25rem; }
+  .compare-table { font-size: 1rem; }
+  .compare-table th:first-child { position: static; width: 38%; box-shadow: none; }
+  .compare-table small { font-size: .875rem; }
+  .compare-table :is(th,td) { padding: 1.25rem; }
   .compare-table tfoot td { font-size: 1.375rem; }
   .faq-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
 }
@@ -68,6 +98,7 @@
     border: 0;
   }
   .hero .button-row { gap: 1.25rem; }
+  .hero .icon--compare { display: inline-block; }
   .hero .text-link { font-size: .9375rem; }
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .detail-layout { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem; }
@@ -85,7 +116,7 @@
   }
   .hero__copy { padding-block: 1.5rem; }
   .hero .button-row { gap: 2rem; margin-top: 2rem; }
-  .hero .button { padding-inline: 1.625rem; }
+  .hero .button { padding-inline: 1.625rem; gap: 1rem; }
   .hero__product { margin-top: -1.5rem; position: relative; }
   .catalog-layout { grid-template-columns: 16rem minmax(0, 1fr); gap: 2rem; }
   .filter fieldset { grid-template-columns: minmax(0, 1fr); }

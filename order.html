@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="ru">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta
       name="description"
       content="Выбор модели SHIFT PC и удобного способа связи. Учебная форма с проверкой полей в браузере без создания заказа."
-    />
+    >
     <title>Заявка на комплектующие — SHIFT PC</title>
-    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
     <script src="js/main.js" defer></script>
   </head>
   <body id="top">
@@ -36,8 +36,9 @@
             aria-label="Меню"
           >
             <svg class="icon icon--menu" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 6h18M3 12h18M3 18h18" /></svg
-            ><svg class="icon icon--close" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+            <svg class="icon icon--close" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
               <path d="m5 5 14 14M5 19 19 5" />
             </svg>
           </button>
@@ -63,7 +64,6 @@
     <main id="main" class="container page" tabindex="-1">
       <nav class="breadcrumbs" aria-label="Хлебные крошки">
         <a href="index.html">Главная</a>
-
         <span aria-current="page">Заявка</span>
       </nav>
       <div class="page-heading"><h1>Оставить заявку</h1></div>
@@ -71,8 +71,7 @@
         <section class="form-panel" aria-labelledby="form-title">
           <h2 id="form-title">Товар и контакты</h2>
           <p class="form-note" id="demo-note">
-            Введи вымышленные данные. Браузер проверит поля без отправки контактов. Звёздочкой отмечены обязательные
-            поля.
+            Используй вымышленные данные. Контакты останутся в браузере. Поля со звёздочкой обязательны.
           </p>
           <form
             class="order-form"
@@ -88,7 +87,7 @@
                   Товар
                   <span aria-hidden="true">*</span>
                 </label>
-                <select id="product" aria-describedby="product-error" required>
+                <select id="product" aria-errormessage="product-error" required>
                   <option value="">Выбери товар</option>
                   <option value="cpu">Core 8 — 24 900 ₽</option>
                   <option value="gpu">Vector 16 — 59 900 ₽</option>
@@ -97,7 +96,6 @@
                   <option value="ssd">Flash 1TB — 7 900 ₽</option>
                   <option value="cooler">Air Tower — 4 900 ₽</option>
                 </select>
-
                 <small class="error" id="product-error">Выбери товар из списка.</small>
               </div>
               <div class="order-form__field">
@@ -107,15 +105,14 @@
                 </label>
                 <input
                   id="name"
-                  aria-describedby="name-error"
+                  aria-errormessage="name-error"
                   type="text"
                   minlength="2"
                   maxlength="50"
                   pattern=".*\S.*"
                   required
                   placeholder="Алексей"
-                />
-
+                >
                 <small class="error" id="name-error">Введи имя длиной от 2 до 50 символов.</small>
               </div>
               <div class="order-form__field">
@@ -125,13 +122,14 @@
                 </label>
                 <input
                   id="phone"
-                  aria-describedby="phone-hint phone-error"
+                  aria-describedby="phone-hint"
+                  aria-errormessage="phone-error"
                   type="tel"
                   required
                   pattern="\+7[0-9]{10}"
                   placeholder="+79000000000"
                   title="+7 и десять цифр без пробелов"
-                />
+                >
                 <small id="phone-hint">+7 и 10 цифр без пробелов.</small>
                 <small class="error" id="phone-error">Проверь код страны и количество цифр.</small>
               </div>
@@ -142,24 +140,23 @@
                 </label>
                 <input
                   id="email"
-                  aria-describedby="email-error"
+                  aria-errormessage="email-error"
                   type="email"
                   required
                   maxlength="120"
                   placeholder="student@example.com"
-                />
-
+                >
                 <small class="error" id="email-error">Введи адрес в формате student@example.com.</small>
               </div>
             </div>
             <fieldset class="contact-method">
               <legend>Удобный способ связи</legend>
               <label class="checkbox" for="by-email">
-                <input id="by-email" name="contact" type="radio" value="email" checked />
+                <input id="by-email" name="contact" type="radio" value="email" checked>
                 По почте
               </label>
               <label class="checkbox" for="by-phone">
-                <input id="by-phone" name="contact" type="radio" value="phone" />
+                <input id="by-phone" name="contact" type="radio" value="phone">
                 По телефону
               </label>
             </fieldset>
@@ -175,7 +172,7 @@
               <small id="comment-hint">До 500 символов.</small>
             </div>
             <label class="checkbox" for="agreement">
-              <input id="agreement" type="checkbox" required />
+              <input id="agreement" type="checkbox" required>
               <span>
                 Понимаю, что заявка учебная и заказ не будет создан
                 <span aria-hidden="true">*</span>
